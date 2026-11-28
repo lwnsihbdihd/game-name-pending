@@ -5,10 +5,11 @@ class_name Player
 @export var attackArea: CollisionShape2D
 @export var healthComponent: HealthComponent
 @export var hitboxComponent: HitboxComponent
-@export var bullet: ProjectileComponent
+@export var projectileWeapon: ProjectileWeapon
 
 @export var sprite: AnimatedSprite2D
 
+var bulletPath
 
 signal playerDied
 
@@ -38,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if Input.is_action_just_pressed("shoot"):
-		bullet.shoot(get_global_mouse_position())
+		projectileWeapon.shoot(get_global_mouse_position())
 	
 	if Input.is_action_just_pressed("attack"):
 		attackComponent.attack()
@@ -66,7 +67,6 @@ func _physics_process(delta: float) -> void:
 	if isDashing and dashDuration >= 0:
 		dashDuration -= delta
 		velocity = direction * SPEED * dashSpeed
-		print(dashDuration)
 	else:
 		velocity = direction * SPEED
 	# checks if dash is over

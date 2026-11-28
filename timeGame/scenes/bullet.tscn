@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dibttguo52u7s"]
+
+[ext_resource type="Texture2D" uid="uid://ba1o2uhvrq6rs" path="res://assets/icon.svg" id="1_l5glv"]
+[ext_resource type="PackedScene" uid="uid://cdyr7vcju4p2g" path="res://scenes/hitbox_component.tscn" id="2_eoqba"]
+[ext_resource type="PackedScene" uid="uid://c70mindloupha" path="res://scenes/health_component.tscn" id="5_tamys"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjrip"]
+size = Vector2(14, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smehm"]
+size = Vector2(10, 26)
+
+[node name="Bullet" type="Area2D" unique_id=1055392194]
+
+[node name="Collisionbox" type="CollisionShape2D" parent="." unique_id=1139077051]
+visible = false
+shape = SubResource("RectangleShape2D_fjrip")
+
+[node name="HitboxComponent" parent="." unique_id=850454870 instance=ExtResource("2_eoqba")]
+visible = false
+
+[node name="Hitbox" type="CollisionShape2D" parent="HitboxComponent" unique_id=1854993675]
+shape = SubResource("RectangleShape2D_smehm")
+
+[node name="HealthComponent" parent="." unique_id=46717471 instance=ExtResource("5_tamys")]
+maxHealth = 1
+
+[node name="Sprite" type="Node2D" parent="." unique_id=1807971315]
+rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Tip" type="Sprite2D" parent="Sprite" unique_id=608284882]
+modulate = Color(18.892157, 2.5491111, 2.5491111, 1)
+position = Vector2(8.4703295e-22, -3)
+scale = Vector2(0.062499996, 0.062499993)
+texture = ExtResource("1_l5glv")
+
+[node name="Base" type="Sprite2D" parent="Sprite" unique_id=630044706]
+modulate = Color(1.711006, 12.606371, 0, 1)
+position = Vector2(0, 4.4999995)
+scale = Vector2(0.078125, 0.10156249)
+texture = ExtResource("1_l5glv")
+
+[connection signal="area_entered" from="HitboxComponent" to="HitboxComponent" method="onAreaEntered"]

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ba1o2uhvrq6rs" path="res://assets/icon.svg" id="2_nqoy7"]
 [ext_resource type="PackedScene" uid="uid://cdyr7vcju4p2g" path="res://scenes/hitbox_component.tscn" id="4_w150n"]
 [ext_resource type="PackedScene" uid="uid://c70mindloupha" path="res://scenes/health_component.tscn" id="5_dvjff"]
-[ext_resource type="PackedScene" uid="uid://wh8twwpm8ytr" path="res://scenes/projectile_component.tscn" id="5_v0fr6"]
+[ext_resource type="PackedScene" uid="uid://wh8twwpm8ytr" path="res://scenes/projectile_weapon.tscn" id="5_v0fr6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ujbg4"]
 animations = [{
@@ -75,6 +75,5 @@ position = Vector2(107, 1)
 
 [node name="ProjectileComponent" parent="." unique_id=806908269 instance=ExtResource("5_v0fr6")]
 attackDamage = 6.0
-shootFrom = Vector2(107, 1)
 projectileGravity = 2.0
 CD = 3.0

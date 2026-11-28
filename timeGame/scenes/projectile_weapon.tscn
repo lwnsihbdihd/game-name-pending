@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://wh8twwpm8ytr"]
+
+[ext_resource type="Script" uid="uid://c21gfm4m25au" path="res://scripts/projectile_weapon.gd" id="1_d3sh1"]
+
+[node name="ProjectileWeapon" type="Node2D" unique_id=1244320978]
+script = ExtResource("1_d3sh1")
+
+[node name="CDTimer" type="Timer" parent="." unique_id=832084253]
+
+[connection signal="timeout" from="CDTimer" to="." method="onCDTimeout"]

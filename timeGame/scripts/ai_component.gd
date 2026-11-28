@@ -17,9 +17,7 @@ var isInMeleeRange: bool
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	level = get_parent().get_parent().get_parent().get_node("Level")
-	print(level)
 	player = level.get_node("Player")
-	print(player)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
