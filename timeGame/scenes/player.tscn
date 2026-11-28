@@ -109,7 +109,7 @@ attackDamage = 7.0
 initialSpeed = 500.0
 shootFrom = NodePath("../Gun/FirePoint")
 projectile = ExtResource("7_fjrip")
-projectileGravity = 9.81
+projectileGravity = 300.0
 maxLifetime = 5.0
 CD = 0.5
 
